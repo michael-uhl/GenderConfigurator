@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: gender-transform-backend
+  mvc:
+    async:
+      request-timeout: 120000  # 2 minutes for async requests
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+
+openrouter:
+  api-key: ${OPENROUTER_API_KEY:}
+  api-url: ${OPENROUTER_API_URL:https://api.mistral.ai/v1/chat/completions}
+  model: ${OPENROUTER_MODEL:mistral-small-latest}
+  max-tokens: 2048
+  temperature: 0.3
+  timeout-seconds: 120  # 2 minutes for AI API calls
+  referer: https://gendertransform.de
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
